@@ -1,6 +1,9 @@
+// Функции для расчёта средней скорости, пройденной дистанции и расчёта потраченной энергии при беге или ходьбе
 package spentenergy
 
 import (
+	"fmt"
+	"log"
 	"time"
 )
 
@@ -12,18 +15,48 @@ const (
 	walkingCaloriesCoefficient = 0.5  // коэффициент для расчета калорий при ходьбе.
 )
 
+// WalkingSpentCalories принимает количество шагов и рост пользователя в метрах, а возвращает дистанцию в километрах.
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	// TODO: реализовать функцию
+	runningSpentCalories, err := RunningSpentCalories(steps, weight, height, duration)
+	return runningSpentCalories * walkingCaloriesCoefficient, err
 }
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
 	// TODO: реализовать функцию
+	if steps <= 0 {
+		log.Println("the number lower or equal zero")
+		return 0, fmt.Errorf("the number lower or equal zero")
+	}
+	if weight <= 0 {
+		log.Println("the number lower or equal zero")
+		return 0, fmt.Errorf("the number lower or equal zero")
+	}
+	if height <= 0 {
+		log.Println("the number lower or equal zero")
+		return 0, fmt.Errorf("the number lower or equal zero")
+	}
+	if duration <= 0 {
+		log.Println("the number lower or equal zero")
+		return 0, fmt.Errorf("the number lower or equal zero")
+	}
+	meanSpeed := MeanSpeed(steps, height, duration)
+
+	return (weight * meanSpeed * duration.Minutes()) / minInH, nil
 }
 
 func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
 	// TODO: реализовать функцию
+	if duration <= 0 {
+		return 0
+	}
+	distance := Distance(steps, height)
+	return distance / duration.Hours()
 }
 
 func Distance(steps int, height float64) float64 {
 	// TODO: реализовать функцию
+	stepLength := height * stepLengthCoefficient
+	distanceInMeter := stepLength * float64(steps)
+	return distanceInMeter / mInKm
 }
