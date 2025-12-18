@@ -17,13 +17,14 @@ func Info(dataset []string, dp DataParser) {
 		err := dp.Parse(s)
 		if err != nil {
 			log.Println("a problem occur while parsing")
+			continue
 		}
 
-		msg, err2 := dp.ActionInfo()
-		if err2 != nil {
+		msg, err := dp.ActionInfo()
+		if err != nil {
 			log.Println("a problem occur while render information")
-		} else {
-			fmt.Println(msg)
+			continue
 		}
+		fmt.Println(msg)
 	}
 }
